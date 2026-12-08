@@ -1,0 +1,17 @@
+# Compiled object files
+*.o
+
+# Compiled executables
+*.out
+*.exe
+/linux-utilities/mycat/mycat
+
+# Build directories
+build/
+
+# macOS generated files
+.DS_Store
+
+# Core dumps
+core
+core.*
