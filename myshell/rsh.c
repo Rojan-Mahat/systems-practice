@@ -46,7 +46,9 @@ int main(){
             continue;
         }
 
-        int return_code = run_command(tokens, args);
+        CommandFn handler = run_command;
+        find_builtin(args[0], &handler);
+        int return_code = handler(tokens, args);
 
         if(return_code != 0){
             write(2, returnStatus , sizeof(returnStatus)-1);

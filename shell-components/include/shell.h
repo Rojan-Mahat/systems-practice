@@ -17,7 +17,19 @@ typedef struct{
 int read_line(LineReader* reader, char* out, size_t capacity);
 
 
+/*
+       BUILTINS
+ */
 
+typedef int (*CommandFn)(int argc, char* argv[]);
+
+typedef struct{
+    const char* command_name;
+    CommandFn function_ptr;
+} Builtin;
+
+
+void find_builtin(const char* name, CommandFn* handler_ptr);
 
 
 /*
