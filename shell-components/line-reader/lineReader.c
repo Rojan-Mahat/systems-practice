@@ -1,14 +1,7 @@
 #include <unistd.h>
 #include <stdbool.h>
 
-typedef struct{
-    char buffer[16];
-    int fd;
-    size_t cursor;
-    ssize_t bytes_read;
-
-} LineReader;
-
+#include "../include/shell.h"
 
 void readFromFD(LineReader* reader){
     reader->bytes_read = read(reader->fd, reader->buffer, sizeof(reader->buffer));

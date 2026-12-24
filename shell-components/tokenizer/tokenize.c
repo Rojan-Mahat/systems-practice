@@ -1,5 +1,6 @@
 #include <stdbool.h>
-#include <stdio.h>
+
+#include "../include/shell.h"
 
 bool is_seperator(char str){
     return((str == ' ') || (str == '\t'));
@@ -42,5 +43,4 @@ int tokenize(char* str, char* array[]){
     return arg_count;
 }
 
-int main(){
-}
+

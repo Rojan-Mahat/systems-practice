@@ -2,8 +2,10 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-int main(int argc ,char* argv[]){
-    if(argc < 2){
+#include "../include/shell.h"
+
+int run_command(int argc ,char* argv[]){
+    if(argc < 1){
         char msg[] = "Missing command\n";
         write(2, msg, sizeof(msg) - 1);
         return 1;
@@ -18,7 +20,7 @@ int main(int argc ,char* argv[]){
     }
 
     if(pid == 0){
-        execvp(argv[1] , &argv[1]);
+        execvp(argv[0] , argv);
 
         char msg[] = "Bad commands\n";
         write(2, msg, sizeof(msg) - 1);
@@ -46,5 +48,6 @@ int main(int argc ,char* argv[]){
             return 128 + signal_number;
         }
     }
+
     return 0;
 }
